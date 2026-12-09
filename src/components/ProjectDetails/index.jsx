@@ -96,7 +96,7 @@ const Tags = styled.div`
 const Tag = styled.div`
     font-size: 14px;
     font-weight: 400;
-    color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.primary_text};
     margin: 4px;
     padding: 4px 8px;
     border-radius: 8px;
@@ -163,7 +163,7 @@ const Button = styled.a`
     padding: 12px 16px;
     border-radius: 8px;
     background-color: ${({ theme }) => theme.primary};
-    ${({ dull, theme }) => dull && `
+    ${({ $dull, theme }) => $dull && `
         background-color: ${theme.bgLight};
         color: ${theme.text_secondary};
         &:hover {
@@ -189,6 +189,8 @@ const index = ({ openModal, setOpenModal }) => {
             <Container>
                 <Wrapper>
                     <CloseRounded
+                        role="button"
+                        aria-label="Close project details"
                         style={{
                             position: "absolute",
                             top: "10px",
@@ -197,12 +199,12 @@ const index = ({ openModal, setOpenModal }) => {
                         }}
                         onClick={() => setOpenModal({ state: false, project: null })}
                     />
-                    <Image src={project?.image} />
+                    <Image src={project?.image} alt={`${project?.title} preview`} />
                     <Title>{project?.title}</Title>
                     <Date>{project.date}</Date>
                     <Tags>
                         {project?.tags.map((tag) => (
-                            <Tag>{tag}</Tag>
+                            <Tag key={tag}>{tag}</Tag>
                         ))}
                     </Tags>
                     <Desc>{project?.description}</Desc>
@@ -214,10 +216,10 @@ const index = ({ openModal, setOpenModal }) => {
                                     <Member>
                                         <MemberImage src={member.img} />
                                         <MemberName>{member.name}</MemberName>
-                                        <a href={member.github} target="new" style={{textDecoration: 'none', color: 'inherit'}}>
+                                        <a href={member.github} target="_blank" rel="noopener noreferrer" style={{textDecoration: 'none', color: 'inherit'}}>
                                             <GitHub />
                                         </a>
-                                        <a href={member.linkedin} target="new" style={{textDecoration: 'none', color: 'inherit'}}>
+                                        <a href={member.linkedin} target="_blank" rel="noopener noreferrer" style={{textDecoration: 'none', color: 'inherit'}}>
                                             <LinkedIn />
                                         </a>
                                     </Member>
@@ -226,8 +228,8 @@ const index = ({ openModal, setOpenModal }) => {
                         </>
                     )}
                     <ButtonGroup>
-                        {project?.github && <Button dull href={project?.github} target='new'>View Code</Button>}
-                        {project?.webapp && <Button href={project?.webapp} target='new'>Project Showcase</Button>}
+                        {project?.github && <Button $dull href={project?.github} target='_blank' rel='noopener noreferrer'>View Code</Button>}
+                        {project?.webapp && <Button href={project?.webapp} target='_blank' rel='noopener noreferrer'>Project Showcase</Button>}
                     </ButtonGroup>
                 </Wrapper>
             </Container>

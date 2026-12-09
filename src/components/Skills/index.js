@@ -64,6 +64,14 @@ const Skill = styled.div`
   box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
   border-radius: 16px;
   padding: 18px 36px;
+  @media (min-width: 961px) {
+    /* use the full 1100px width: up to three cards per row */
+    box-sizing: border-box;
+    width: auto;
+    flex: 1 1 300px;
+    max-width: 345px;
+    padding: 18px 24px;
+  }
   @media (max-width: 768px) {
     max-width: 400px;
     padding: 10px 36px;
@@ -81,6 +89,9 @@ const SkillTitle = styled.h2`
   font-weight: 600;
   color: ${({ theme }) => theme.text_secondary};
   margin-bottom: 20px;
+  @media (min-width: 961px) {
+    font-size: 24px;
+  }
   text-align: center;
 `
 
@@ -95,7 +106,7 @@ const SkillList = styled.div`
 const SkillItem = styled.div`
   font-size: 16px;
   font-weight: 400;
-  color: ${({ theme }) => theme.text_primary + 80};
+  color: ${({ theme }) => theme.text_primary + "cc"};
   border: 1px solid ${({ theme }) => theme.text_primary + 80};
   border-radius: 12px;
   padding: 12px 16px;
@@ -128,12 +139,12 @@ const Skills = () => {
         </Desc>
         <SkillsContainer>
           {skills.map((skill) => (
-            <Skill>
+            <Skill key={skill.title}>
               <SkillTitle>{skill.title}</SkillTitle>
               <SkillList>
                 {skill.skills.map((item) => (
-                  <SkillItem>
-                    <SkillImage src={item.image}/>
+                  <SkillItem key={item.name}>
+                    <SkillImage src={item.image} alt="" loading="lazy" />
                     {item.name}
                   </SkillItem>
                 ))}

@@ -27,7 +27,7 @@ const FooterWrapper = styled.footer`
 const Logo = styled.h1`
   font-weight: 600;
   font-size: 20px;
-  color: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.primary_text};
 `;
 
 const Nav = styled.nav`
@@ -53,7 +53,7 @@ color: ${({ theme }) => theme.text_primary};
   font-size: 1.2rem;
   transition: color 0.2s ease-in-out;
   &:hover {
-    color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.primary_text};
   }
   @media (max-width: 768px) {
     font-size: 1rem;
@@ -72,15 +72,8 @@ const SocialMediaIcon = styled.a`
   color: ${({ theme }) => theme.text_primary};
   transition: color 0.2s ease-in-out;
   &:hover {
-    color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.primary_text};
   }
-`;
-
-const Copyright = styled.p`
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.soft2};
-  text-align: center;
 `;
 
 function Footer() {
@@ -94,11 +87,12 @@ function Footer() {
           <NavLink href="#experience">Experience</NavLink>
           <NavLink href="#projects">Projects</NavLink>
           <NavLink href="#education">Education</NavLink>
+          <NavLink href="#contact">Contact</NavLink>
         </Nav>
         <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.linkedin} target="display"><LinkedInIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={Bio.github} target="display"><GitHubIcon /></SocialMediaIcon>
-          <SocialMediaIcon href="mailto:vipinkum4r@gmail.com" target="display"><EmailIcon /></SocialMediaIcon>
+          <SocialMediaIcon href={Bio.linkedin} target="_blank" rel="noopener noreferrer"><LinkedInIcon titleAccess="LinkedIn" /></SocialMediaIcon>
+          <SocialMediaIcon href={Bio.github} target="_blank" rel="noopener noreferrer"><GitHubIcon titleAccess="GitHub" /></SocialMediaIcon>
+          <SocialMediaIcon href="mailto:vipinkum4r@gmail.com"><EmailIcon titleAccess="Email" /></SocialMediaIcon>
         </SocialMediaIcons>
 
       </FooterWrapper>

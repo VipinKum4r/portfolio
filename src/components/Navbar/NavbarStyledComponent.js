@@ -1,8 +1,6 @@
-import { Link as LinkR } from 'react-router-dom';
 import styled from 'styled-components';
-import _default from '../../themes/default';
 
-export const Nav = styled.div`
+export const Nav = styled.header`
     background-color: ${({theme}) => theme.card_light};
     height: 80px;
     display: flex;
@@ -27,7 +25,7 @@ export const NavbarContainer = styled.div`
   max-width: 1200px;
 `;
 
-export const NavLogo = styled(LinkR)`
+export const NavLogo = styled.a`
     width: 80%;    
     padding: 0 6px;
     display: flex;
@@ -43,7 +41,7 @@ export const Span = styled.div`
     font-weight: bold;
     font-size: 18px;
 `;
-export const NavItems = styled.ul`
+export const NavItems = styled.nav`
     width: 100%;
     display: flex;
     align-items: center;
@@ -64,7 +62,7 @@ export const NavLink = styled.a`
     transition: all 0.2s ease-in-out;
     text-decoration: none;
     :hover {
-      color: ${({ theme }) => theme.primary};
+      color: ${({ theme }) => theme.primary_text};
     }
 
     &.active {
@@ -80,7 +78,7 @@ export const GitHubButton = styled.a`
   align-items: center;
   height: 70%;
   border-radius: 20px;
-  color: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.primary_text};
   cursor: pointer;
   padding: 0 20px;
   font-weight: 500;
@@ -135,15 +133,16 @@ export const MobileMenu = styled.div`
     padding: 12px 40px 24px 40px;
     background: ${({ theme }) => theme.card_light+99};
     transition: all 0.6s ease-in-out;
-    transform: ${({ isOpen }) => (isOpen ? 'translateY(0)' : 'translateY(-100%)')};
+    transform: ${({ $isOpen }) => ($isOpen ? 'translateY(0)' : 'translateY(-100%)')};
     border-radius: 0 0 20px 20px;
     box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
-    opacity: ${({ isOpen }) => (isOpen ? '100%' : '0')};
-    z-index: ${({ isOpen }) => (isOpen ? '1000' : '-1000')};
+    visibility: ${({ $isOpen }) => ($isOpen ? 'visible' : 'hidden')};
+    opacity: ${({ $isOpen }) => ($isOpen ? '100%' : '0')};
+    z-index: ${({ $isOpen }) => ($isOpen ? '1000' : '-1000')};
 
 `
 
-export const MobileMenuItems = styled.ul`
+export const MobileMenuItems = styled.nav`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -154,14 +153,14 @@ export const MobileMenuItems = styled.ul`
   height: 100%;
 `
 
-export const MobileMenuLink = styled(LinkR)`
+export const MobileMenuLink = styled.a`
   color: ${({ theme }) => theme.text_primary};
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   text-decoration: none;
   :hover {
-    color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.primary_text};
   }
 
   &.active {
@@ -176,7 +175,7 @@ export const MobileMenuButton = styled.a`
   align-items: center;
   height: 70%;
   border-radius: 20px;
-  color: ${({ theme }) => theme.primary};
+  color: ${({ theme }) => theme.primary_text};
   cursor: pointer;
   padding: 0 20px;
   font-weight: 500;
@@ -197,7 +196,7 @@ export  const MobileLink = styled.a`
   transition: all 0.2s ease-in-out;
   text-decoration: none;
   :hover {
-    color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.primary_text};
   }
 
   &.active {
@@ -205,7 +204,7 @@ export  const MobileLink = styled.a`
   }
 `;
 
-export const MobileNavLogo = styled(LinkR)`
+export const MobileNavLogo = styled.a`
   width: 80%;
   padding: 0 6px;
   display: flex;

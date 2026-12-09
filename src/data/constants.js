@@ -1,14 +1,14 @@
-import discord_bot_thumbnail from '../images/discord_bot_thumbnail.jpg'
-import spendwise_thumbnail from '../images/spendwise_thumbnail.jpg' 
-import progresspal_thumbnail from '../images/progresspal_thumbnail.jpg'
+import discord_bot_thumbnail from '../images/discord_bot_thumbnail.webp'
+import spendwise_thumbnail from '../images/spendwise_thumbnail.webp' 
+import progresspal_thumbnail from '../images/progresspal_thumbnail.webp'
 import kpit_certificate from '../images/kpit_certificate.jpg'
 
 import eventloop_card from '../images/eventloop-card.svg'
 import bitmask_card from '../images/bitmask-card.svg'
 import bluetooth_icon from '../images/bluetooth-icon.svg'
 import cgc_logo from '../images/cgc-logo.webp'
-import netaji_logo from '../images/netaji-logo.jpg'
-import holy_family_logo from '../images/holy-family-logo.png'
+import netaji_logo from '../images/netaji-logo.webp'
+import holy_family_logo from '../images/holy-family-logo.webp'
 import kpit_logo from '../images/kpit-logo.png'
 
 export const Bio = {
@@ -16,6 +16,7 @@ export const Bio = {
   roles: ["Software Engineer", "C++ Developer", "Embedded Systems Engineer"],
   description:
     "Software Engineer building production C++ software for automotive infotainment (IVI) systems \u2014 Bluetooth connectivity stacks and AOSP-based application features, shipped to production for OEM clients.",
+  email: "vipinkum4r@gmail.com",
   github: "https://github.com/VipinKum4r",
   resume: `${process.env.PUBLIC_URL}/resume.pdf`,
   linkedin: "https://www.linkedin.com/in/vipinkum4r/",
@@ -28,21 +29,21 @@ export const skills = [
       {
         name: "C++",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg",
+          `${process.env.PUBLIC_URL}/skills/cplusplus.svg`,
       },
       {
         name: "C",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg",
+          `${process.env.PUBLIC_URL}/skills/c.svg`,
       },
       {
         name: "Java",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+          `${process.env.PUBLIC_URL}/skills/java.svg`,
       },
       {
         name: "Python",
-        image: "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
+        image: `${process.env.PUBLIC_URL}/skills/python.svg`,
       },
     ],
   },
@@ -52,12 +53,12 @@ export const skills = [
       {
         name: "Linux",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg",
+          `${process.env.PUBLIC_URL}/skills/linux.svg`,
       },
       {
         name: "AOSP / Android",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg",
+          `${process.env.PUBLIC_URL}/skills/android.svg`,
       },
       {
         name: "Bluetooth (HFP, PBAP, MAP, BLE)",
@@ -71,31 +72,31 @@ export const skills = [
       {
         name: "Google Test (GTest)",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg",
+          `${process.env.PUBLIC_URL}/skills/cplusplus.svg`,
       },
       {
         name: "CMake",
-        image: "https://raw.githubusercontent.com/devicons/devicon/master/icons/cmake/cmake-original.svg",
+        image: `${process.env.PUBLIC_URL}/skills/cmake.svg`,
       },
       {
         name: "Docker",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg",
+          `${process.env.PUBLIC_URL}/skills/docker.svg`,
       },
       {
         name: "Git",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg",
+          `${process.env.PUBLIC_URL}/skills/git.svg`,
       },
       {
         name: "GitHub Actions",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/githubactions/githubactions-original.svg",
+          `${process.env.PUBLIC_URL}/skills/githubactions.svg`,
       },
       {
         name: "Shell Scripting",
         image:
-          "https://raw.githubusercontent.com/devicons/devicon/master/icons/bash/bash-original.svg",
+          `${process.env.PUBLIC_URL}/skills/bash.svg`,
       },
     ],
   },
@@ -168,7 +169,7 @@ export const projects = [
     title: "EventLoop — GTest Coverage",
     date: "Open Source Contribution",
     description:
-      "Added GTest unit test coverage from scratch to a C++17 object-oriented event loop library for Linux, improving coverage from 0% to 88.6% (functions) / lines, with CMake restructuring and Windows/MSVC cross-platform support.",
+      "Added GTest unit test coverage from scratch to a C++17 object-oriented event loop library for Linux, restructured the build with CMake, set up coverage reporting (lcov / OpenCppCoverage), and added Windows/MSVC cross-platform support.",
     image: eventloop_card,
     tags: ["C++17", "GTest", "CMake", "lcov", "OpenCppCoverage"],
     category: "systems",
@@ -209,7 +210,7 @@ export const projects = [
     title: "Discord bot",
     date: "Oct 2024 - Dec 2024",
     description:
-      "This project is a Critical Ops Discord Bot designed to fetch and display player statistics for the game Critical Ops. Using the discord.py library, the bot allows users to retrieve in-depth stats by entering commands like !stats <username>. It connects to the game's public API to gather information such as player rank, kills, deaths, wins, losses, and other performance metrics for a specific season. This bot aims to enhance the gaming experience by providing an intuitive way for players to track their performance and share stats in their Discord community.",
+      "A Discord bot that fetches and displays Critical Ops player stats (rank, kills, deaths, wins, losses) for a season via the game's public API, using discord.py with a threaded Flask backend. Usage: !stats <username>.",
     image: discord_bot_thumbnail,
     tags: [
       "Flask",
