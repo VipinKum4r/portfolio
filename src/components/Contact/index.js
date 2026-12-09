@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { useRef } from "react";
 import emailjs from "@emailjs/browser";
+import { Bio } from "../../data/constants";
 import { Snackbar } from "@mui/material";
 
 const Container = styled.div`
@@ -132,42 +133,93 @@ const ContactButton = styled.input`
 `;
 
 const Contact = () => {
-  //hooks
-  const [open, setOpen] = React.useState(false);
+  const [toast, setToast] = React.useState("");
+  const [sending, setSending] = React.useState(false);
   const form = useRef();
 
-  const handleSubmit = (e) => {
+  // If EmailJS is configured (see README), the message lands straight in the
+  // owner's inbox. Otherwise fall back to the visitor's own email app.
+  const SERVICE = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+  const TEMPLATE = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+  const PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+
+  const openMailClient = () => {
+    const data = new FormData(form.current);
+    const name = data.get("from_name");
+    const email = data.get("from_email");
+    const subject = data.get("subject") || `Portfolio enquiry from ${name}`;
+    const body = `${data.get("message")}\n\n— ${name} (${email})`;
+    window.location.href = `mailto:${Bio.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    setToast("Opening your email app…");
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // emailjs.sendForm('service_tox7kqs', 'template_nv7k7mj', form.current, 'SybVGsYS52j2TfLbi')
-    //   .then((result) => {
-    //     setOpen(true);
-    //     form.current.reset();
-    //   }, (error) => {
-    //     console.log(error.text);
-    //   });
+    if (SERVICE && TEMPLATE && PUBLIC_KEY) {
+      setSending(true);
+      try {
+        await emailjs.sendForm(SERVICE, TEMPLATE, form.current, PUBLIC_KEY);
+        setToast("Message sent! I'll get back to you soon.");
+        form.current.reset();
+      } catch (err) {
+        setToast(`Couldn't send. Please email me at ${Bio.email}`);
+      } finally {
+        setSending(false);
+      }
+    } else {
+      openMailClient();
+      form.current.reset();
+    }
   };
 
   return (
-    <Container>
+    <Container id="contact">
       <Wrapper>
         <Title>Contact</Title>
         <Desc>
-          Feel free to reach out to me for any questions or opportunities!
+          Feel free to reach out to me for any questions or opportunities! You
+          can also email me directly at{" "}
+          <a href={`mailto:${Bio.email}`} style={{ color: "inherit" }}>
+            {Bio.email}
+          </a>
+          .
         </Desc>
         <ContactForm ref={form} onSubmit={handleSubmit}>
           <ContactTitle>Email Me 🚀</ContactTitle>
-          <ContactInput placeholder="Your Email" name="from_email" />
-          <ContactInput placeholder="Your Name" name="from_name" />
-          <ContactInput placeholder="Subject" name="subject" />
-          <ContactInputMessage placeholder="Message" rows="4" name="message" />
-          <ContactButton type="submit" value="Send" />
+          <ContactInput
+            type="email"
+            placeholder="Your Email"
+            aria-label="Your email"
+            name="from_email"
+            required
+          />
+          <ContactInput
+            placeholder="Your Name"
+            aria-label="Your name"
+            name="from_name"
+            required
+          />
+          <ContactInput
+            placeholder="Subject"
+            aria-label="Subject"
+            name="subject"
+          />
+          <ContactInputMessage
+            placeholder="Message"
+            aria-label="Message"
+            rows="4"
+            name="message"
+            required
+          />
+          <ContactButton type="submit" value={sending ? "Sending…" : "Send"} disabled={sending} />
         </ContactForm>
         <Snackbar
-          open={open}
+          open={Boolean(toast)}
           autoHideDuration={6000}
-          onClose={() => setOpen(false)}
-          message="Email sent successfully!"
-          severity="success"
+          onClose={() => setToast("")}
+          message={toast}
         />
       </Wrapper>
     </Container>

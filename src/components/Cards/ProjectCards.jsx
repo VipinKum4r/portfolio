@@ -58,7 +58,7 @@ const Tags = styled.div`
 const Tag = styled.span`
     font-size: 12px;
     font-weight: 400;
-    color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.primary_text};
     background-color: ${({ theme }) => theme.primary + 15};
     padding: 2px 8px;
     border-radius: 10px;
@@ -88,7 +88,7 @@ const Date = styled.div`
     font-size: 12px;
     margin-left: 2px;
     font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 80};
+    color: ${({ theme }) => theme.text_secondary + "cc"};
     @media only screen and (max-width: 768px){
         font-size: 10px;
     }
@@ -97,7 +97,7 @@ const Date = styled.div`
 
 const Description = styled.div`
     font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 99};
+    color: ${({ theme }) => theme.text_secondary + "cc"};
     overflow: hidden;
     margin-top: 8px;
     display: -webkit-box;
@@ -126,7 +126,7 @@ const ProjectCards = ({project,setOpenModal}) => {
     console.log(project)
     return (
         <Card onClick={() => setOpenModal({state: true, project: project})}>
-            <Image src={project.image} />
+            <Image src={project.image} alt={`${project.title} preview`} loading="lazy" />
             <Tags>
                 {project.tags?.map((tag, index) => (
                 <Tag>{tag}</Tag>
