@@ -4,8 +4,19 @@ Personal portfolio for a C++ & Embedded Systems Engineer (automotive infotainmen
 
 **Live:** https://vipinkum4r.github.io/portfolio/
 
+## Highlights
+- **Design:** "instrument cluster meets engineering datasheet": carbon-black + amber (dark) / warm paper + ink (light),
+  Barlow Condensed headlines, IBM Plex body and mono labels (all self-hosted via `@fontsource`).
+- **Dark / light theme:** follows the system by default, remembered after the first manual toggle, no flash on load.
+- **Command palette:** `Ctrl+K` / `⌘K` jumps to any section or project, opens links, toggles the theme, copies the email.
+- **Inside the stack:** an interactive Bluetooth/infotainment stack explorer. Pick a layer to see the work done there, and watch a simplified (illustrative) HFP connection trace play through it.
+- **Project case studies:** every card opens a case-study dialog (native `<dialog>`: focus-trapped, Esc to close) with prev/next.
+- **Motion:** scroll-reveal, count-up stats, hero gauge. Everything respects `prefers-reduced-motion`.
+- **Quality:** Lighthouse (simulated mobile) 92 / 100 / 100 / 100 (Performance / Accessibility / Best Practices / SEO),
+  axe-core reports 0 violations in both themes at desktop and mobile sizes. JS bundle ≈ 61 KB gzipped.
+
 ## Stack
-React 18 · styled-components · Material UI icons · Create React App · GitHub Pages
+React 18 · plain CSS with design tokens · `react-icons` · Create React App · GitHub Pages
 
 ## Run locally
 ```bash
@@ -15,14 +26,12 @@ npm test
 npm run build
 ```
 
-## Quality checks
-Measured on the production build (Lighthouse, simulated mobile): Accessibility 100 · Best Practices 100 · SEO 100.
-axe-core reports zero violations. Skill icons are self-hosted in `public/skills/`, images are WebP,
-and the project modal is code-split so it only loads when opened.
-
 ## Updating content
-All text content (bio, skills, experience, education, projects) lives in
-[`src/data/constants.js`](src/data/constants.js). Edit that file; no component changes needed.
+All text content lives in [`src/data/constants.js`](src/data/constants.js): bio, skills, experience, education,
+projects, the hero `stats`, the career ladder, and the stack explorer layers and trace. Each project has a `caseStudy` (`summary`, `highlights`, and an optional
+`outcome` line, which you can uncomment to show a measurable result).
+
+Design tokens (colors, fonts, spacing) are CSS variables at the top of [`src/index.css`](src/index.css).
 
 ## Deployment
 Every push to `main` runs `.github/workflows/deploy.yml` (tests → build → deploy to GitHub Pages).

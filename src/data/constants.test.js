@@ -17,6 +17,13 @@ describe("portfolio data", () => {
     });
   });
 
+  test("every project has a case study", () => {
+    projects.forEach((p) => {
+      expect(p.caseStudy.summary).toBeTruthy();
+      expect(p.caseStudy.highlights.length).toBeGreaterThan(0);
+    });
+  });
+
   test("experience and skills are non-empty", () => {
     expect(experiences.length).toBeGreaterThan(0);
     expect(skills.every((g) => g.skills.length > 0)).toBe(true);

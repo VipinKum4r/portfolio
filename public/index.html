@@ -1,37 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1C1C27" />
+    <meta name="theme-color" content="#0A0C0F" />
+    <meta name="color-scheme" content="dark light" />
     <title>Vipin Kumar | C++ &amp; Embedded Systems Engineer</title>
     <meta
       name="description"
-      content="Vipin Kumar — Software Engineer building production C++ software for automotive infotainment: Bluetooth connectivity stacks and AOSP-based embedded systems."
+      content="Vipin Kumar — Embedded Systems Software Engineer with nearly 3 years at KPIT Technologies, shipping production C++ and AOSP features for automotive infotainment: Bluetooth connectivity, camera UI and system-wide defect resolution."
     />
     <link rel="canonical" href="https://vipinkum4r.github.io/portfolio/" />
 
-    <!-- Open Graph / Twitter (link previews on LinkedIn, Slack, etc.) -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Vipin Kumar | C++ &amp; Embedded Systems Engineer" />
     <meta
       property="og:description"
-      content="Production C++ for automotive infotainment: Bluetooth stacks (HFP, PBAP, MAP, BLE) and AOSP-based embedded systems."
+      content="Production C++ and AOSP for automotive infotainment: Bluetooth connectivity, camera UI and system-wide defect resolution, shipped for OEM clients."
     />
     <meta property="og:url" content="https://vipinkum4r.github.io/portfolio/" />
-    <meta property="og:image" content="https://vipinkum4r.github.io/portfolio/logo512.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://vipinkum4r.github.io/portfolio/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://vipinkum4r.github.io/portfolio/og-image.png" />
 
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <!-- Apply the saved / system theme before first paint (no flash) -->
+    <script>
+      (function () {
+        var d = document.documentElement, t = 'dark';
+        try {
+          t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+        } catch (e) {}
+        d.setAttribute('data-theme', t);
+        d.className += ' js';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#F3F0E8' : '#0A0C0F');
+      })();
+    </script>
+    <style>
+      html { background: #0a0c0f; }
+      html[data-theme='light'] { background: #f3f0e8; }
+    </style>
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Vipin Kumar",
-        "jobTitle": "Software Engineer",
+        "jobTitle": "Embedded Systems Software Engineer",
         "worksFor": { "@type": "Organization", "name": "KPIT Technologies" },
         "url": "https://vipinkum4r.github.io/portfolio/",
         "sameAs": [
@@ -44,12 +69,10 @@
   </head>
   <body>
     <noscript>
-      <main style="font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px;">
+      <main style="font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #888">
         <h1>Vipin Kumar — C++ &amp; Embedded Systems Engineer</h1>
         <p>
-          Software Engineer at KPIT Technologies building production C++ software for
-          automotive infotainment: Bluetooth connectivity stacks (HFP, PBAP, MAP, BLE) and
-          AOSP-based embedded systems.
+          Embedded Systems Software Engineer at KPIT Technologies shipping production C++ and AOSP features for automotive infotainment: Bluetooth connectivity, camera UI and system-wide defect resolution.
         </p>
         <p>
           <a href="https://github.com/VipinKum4r">GitHub</a> ·
