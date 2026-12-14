@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { Bio } from "../data/constants";
 import Reveal from "./Reveal";
@@ -24,9 +23,16 @@ export default function Contact({ onToast }) {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    // Honeypot: real visitors never see this field, so a filled value means a bot. Pretend success, send nothing.
+    if (new FormData(form.current).get("company")) {
+      onToast("Message sent — I'll get back to you soon.");
+      form.current.reset();
+      return;
+    }
     if (SERVICE && TEMPLATE && PUBLIC_KEY) {
       setSending(true);
       try {
+        const { default: emailjs } = await import("@emailjs/browser"); // loaded only when a message is sent
         await emailjs.sendForm(SERVICE, TEMPLATE, form.current, PUBLIC_KEY);
         onToast("Message sent — I'll get back to you soon.");
         form.current.reset();
@@ -62,6 +68,10 @@ export default function Contact({ onToast }) {
 
           <Reveal delay={120}>
             <form ref={form} className="form" onSubmit={onSubmit}>
+              <label className="hp" aria-hidden="true">
+                Company
+                <input name="company" tabIndex={-1} autoComplete="off" />
+              </label>
               <label>
                 <span className="mono">Name</span>
                 <input name="from_name" autoComplete="name" required />

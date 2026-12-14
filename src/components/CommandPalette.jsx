@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FiCompass, FiFolder, FiLink, FiSearch, FiZap } from "react-icons/fi";
+import { FiCompass, FiFolder, FiLink, FiSearch, FiTerminal, FiZap } from "react-icons/fi";
 import { useDialog } from "../hooks";
 import { filterCommands } from "../utils/helpers";
 
-const ICONS = { Navigate: FiCompass, Projects: FiFolder, Links: FiLink, Actions: FiZap };
+const ICONS = { Navigate: FiCompass, Projects: FiFolder, Links: FiLink, Actions: FiZap, Terminal: FiTerminal };
 
 export default function CommandPalette({ open, onClose, commands }) {
   const ref = useDialog(open);

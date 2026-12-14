@@ -60,3 +60,70 @@ test("project filters narrow the list", () => {
   fireEvent.click(screen.getByRole("button", { name: "Apps" }));
   expect(document.querySelectorAll(".pcard").length).toBeLessThan(before);
 });
+
+test("injecting a fault stops the trace at the failing step and explains it", () => {
+  jest.useFakeTimers();
+  try {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "RFCOMM refused" }));
+    expect(screen.getByRole("button", { name: "RFCOMM refused" })).toHaveAttribute("aria-pressed", "true");
+    const rows = document.querySelectorAll(".sx-log li");
+    expect(rows).toHaveLength(6); // steps 0-4 plus the failing step
+    expect(rows[5]).toHaveClass("fail");
+    expect(document.querySelector(".sx-diag")).toBeEmptyDOMElement();
+    act(() => {
+      jest.advanceTimersByTime(430 * 8);
+    });
+    expect(document.querySelector(".sx-diag")).toHaveTextContent(/answers DM instead of UA/i);
+    fireEvent.click(screen.getByRole("button", { name: "Healthy" }));
+    expect(document.querySelectorAll(".sx-log li")).toHaveLength(12);
+    expect(document.querySelector(".sx-diag")).toBeEmptyDOMElement();
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test("steering slider drives the reverse-camera readout", () => {
+  render(<App />);
+  const slider = screen.getByRole("slider");
+  expect(slider).toHaveAttribute("aria-valuetext", "straight");
+  fireEvent.change(slider, { target: { value: "14" } });
+  expect(slider).toHaveAttribute("aria-valuetext", "14° right");
+  fireEvent.click(screen.getByRole("button", { name: /centre wheel/i }));
+  expect(slider).toHaveAttribute("aria-valuetext", "straight");
+});
+
+test("mobile menu is rendered outside the header and locks page scroll while open", () => {
+  render(<App />);
+  const menu = document.getElementById("mobile-nav");
+  // Regression: inside the header, its backdrop-filter collapsed this position:fixed menu to the header height.
+  expect(menu.closest("header")).toBeNull();
+  expect(menu).toHaveAttribute("hidden");
+  fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
+  expect(menu).not.toHaveAttribute("hidden");
+  expect(document.documentElement).toHaveClass("menu-open");
+  fireEvent.click(screen.getByRole("button", { name: /close menu/i }));
+  expect(document.documentElement).not.toHaveClass("menu-open");
+});
+
+test("command palette has terminal easter eggs", () => {
+  render(<App />);
+  fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+  fireEvent.change(screen.getByRole("combobox", { hidden: true }), { target: { value: "adb" } });
+  const options = screen.getAllByRole("option", { hidden: true });
+  expect(options).toHaveLength(1);
+  fireEvent.click(options[0]);
+  expect(document.querySelector(".toast")).toHaveTextContent(/devices attached/i);
+});
+
+test("contact form swallows honeypot submissions without sending", () => {
+  render(<App />);
+  const form = document.querySelector("form.form");
+  form.querySelector("input[name=from_name]").value = "Bot";
+  form.querySelector("input[name=from_email]").value = "bot@example.com";
+  form.querySelector("textarea[name=message]").value = "buy now";
+  form.querySelector("input[name=company]").value = "Acme";
+  expect(form.querySelector("input[name=company]").tabIndex).toBe(-1);
+  fireEvent.submit(form);
+  expect(document.querySelector(".toast")).toHaveTextContent(/message sent/i);
+});
