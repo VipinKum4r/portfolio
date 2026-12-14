@@ -31,8 +31,8 @@ function Gauge() {
       <img
         src={heroImg}
         alt="Portrait of Vipin Kumar"
-        width="800"
-        height="800"
+        width="640"
+        height="640"
         fetchpriority="high"
         decoding="async"
       />

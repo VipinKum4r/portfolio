@@ -25,13 +25,24 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette, active, sh
 
   useEffect(() => {
     if (!open) return undefined;
+    const root = document.documentElement;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
+    // Rotating or resizing into the desktop layout hides the menu button, so close the menu with it.
+    const wide = window.matchMedia("(min-width: 961px)");
+    const onWide = () => wide.matches && setOpen(false);
+    root.classList.add("menu-open");
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      root.classList.remove("menu-open");
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
   }, [open]);
 
   const isDark = theme === "dark";
   return (
+    <>
     <header className={`nav${scrolled || open ? " scrolled" : ""}`}>
       <div className="wrap nav-in">
         <a className="brand" href="#about" onClick={() => setOpen(false)}>
@@ -76,18 +87,21 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette, active, sh
           </button>
         </div>
       </div>
-
-      <nav id="mobile-nav" className="mnav" aria-label="Mobile" hidden={!open}>
-        {LINKS.map(([id, label], i) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
-            <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-            {label}
-          </a>
-        ))}
-        <a href={Bio.resume} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-          <span className="mono">PDF</span>Resume
-        </a>
-      </nav>
     </header>
+
+    {/* Rendered outside <header>: the header's backdrop-filter would otherwise become the
+        containing block for this position:fixed menu and collapse it to the header's height. */}
+    <nav id="mobile-nav" className="mnav" aria-label="Mobile" hidden={!open}>
+      {LINKS.map(([id, label], i) => (
+        <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+          <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+          {label}
+        </a>
+      ))}
+      <a href={Bio.resume} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+        <span className="mono">PDF</span>Resume
+      </a>
+    </nav>
+    </>
   );
 }

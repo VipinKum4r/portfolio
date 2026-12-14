@@ -9,12 +9,17 @@ import inventory_card from '../images/inventory-cover.webp'
 import bluetooth_icon from '../images/bluetooth-icon.svg'
 import cgc_logo from '../images/cgc-logo.webp'
 import kpit_logo from '../images/kpit-logo.png'
+import { yearsSince } from '../utils/helpers'
+
+// Career start (Trainee, Dec 2023). Everything that quotes tenure derives from this, so it never goes stale.
+export const careerStart = { year: 2023, month: 12 };
+export const tenure = `${yearsSince(careerStart.year, careerStart.month)}+ years`;
 
 export const Bio = {
   name: "Vipin Kumar",
   roles: ["Embedded Systems Software Engineer"],
   description:
-    "Embedded Systems Software Engineer with nearly 3 years at KPIT Technologies, shipping production C++ and AOSP features for automotive infotainment across multiple OEM platforms: Bluetooth connectivity, camera UI and system-wide defect resolution.",
+    `Embedded Systems Software Engineer with ${tenure} at KPIT Technologies, shipping production C++ and AOSP features for automotive infotainment across multiple OEM platforms: Bluetooth connectivity, camera UI and system-wide defect resolution.`,
   email: "vipinkum4r@gmail.com",
   github: "https://github.com/VipinKum4r",
   resume: `${process.env.PUBLIC_URL}/resume.pdf`,
@@ -300,8 +305,6 @@ export const projects = [
   },
 ];
 
-// Career start (Trainee, Dec 2023); the hero can show years via a `years: true` stat.
-export const careerStart = { year: 2023, month: 12 };
 
 // Hero stat tiles. Every figure comes from the resume.
 export const stats = [
@@ -381,6 +384,43 @@ export const hfpTrace = [
   { t: "0.431", layer: "profiles", proto: "HFP", msg: "Service Level Connection established", note: "calls can be controlled" },
   { t: "0.508", layer: "hci", proto: "HCI", msg: "Setup_Synchronous_Connection", note: "SCO / eSCO audio link" },
   { t: "0.540", layer: "app", proto: "APP", msg: "Audio route → Bluetooth", note: "in-call audio flows" },
+];
+
+// Fault scenarios for the interactive trace. `at` is the index in hfpTrace where the connection breaks.
+// They are illustrative failure modes of the HFP flow, not incidents from any client project.
+export const hfpFaults = [
+  {
+    id: "sdp", label: "No SDP record", at: 3,
+    row: { msg: "ServiceSearch(Handsfree Audio Gateway) → 0 records", note: "nothing to connect to" },
+    symptom: "The phone is paired, but the car never offers hands-free calling.",
+    look: "The SDP response in the sniffer log: is the Handsfree AG record there, and does it list an RFCOMM channel?",
+    cause: "A stale cached record after a phone update, or the phone not publishing the service yet.",
+    fix: "Invalidate the cached record, query again, and retry with backoff before giving up.",
+  },
+  {
+    id: "dm", label: "RFCOMM refused", at: 5,
+    row: { msg: "SABM → DM (disconnected mode)", note: "peer refuses the channel" },
+    symptom: "The connection starts, then drops within a second and the icon flickers.",
+    look: "The RFCOMM frames right after L2CAP opens: the head unit sends SABM and the phone answers DM instead of UA.",
+    cause: "A wrong server channel taken from SDP, or a previous session that was never torn down cleanly.",
+    fix: "Resolve the channel from SDP on every attempt, and fully close the old session before reconnecting.",
+  },
+  {
+    id: "brsf", label: "No +BRSF", at: 6,
+    row: { msg: "AT+BRSF → (timeout)", note: "no feature response" },
+    symptom: "The phone shows as connected, but the call controls do nothing.",
+    look: "The gap between AT+BRSF and the +BRSF reply on the RFCOMM channel, and which thread is waiting on it.",
+    cause: "A lost or reordered AT command, or a response handler racing the thread that sent the request.",
+    fix: "Drive the service-level connection from one state machine with a per-command timeout, not several threads each waiting.",
+  },
+  {
+    id: "sco", label: "eSCO fails", at: 10,
+    row: { msg: "Synchronous_Connection_Complete → status ≠ 0x00", note: "no audio link" },
+    symptom: "The call connects, but nothing comes out of the car speakers.",
+    look: "The Setup_Synchronous_Connection parameters, and the status in the completion event.",
+    cause: "Parameters the controller or the phone won't accept, such as an unsupported packet type or codec.",
+    fix: "Step through the eSCO parameter sets defined in the HFP spec, and fall back to CVSD when wideband negotiation fails.",
+  },
 ];
 
 // Keywords in the scrolling strip under the hero: only the most useful ones.

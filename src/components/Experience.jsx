@@ -1,5 +1,5 @@
 import { FiArrowUpRight } from "react-icons/fi";
-import { careerLadder, experiences } from "../data/constants";
+import { careerLadder, experiences, tenure } from "../data/constants";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 
@@ -8,7 +8,7 @@ export default function Experience() {
     <section id="experience" className="section" aria-labelledby="experience-h">
       <div className="wrap">
         <SectionHead id="experience-h" index="03" label="Experience" title="Production work">
-          Nearly three years at KPIT Technologies, from trainee to Engineer, shipping Bluetooth, AOSP and Android platform work for OEM infotainment programs.
+          {tenure} at KPIT Technologies, from trainee to Engineer, shipping Bluetooth, AOSP and Android platform work for OEM infotainment programs.
         </SectionHead>
 
         <Reveal className="ladder">

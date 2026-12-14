@@ -98,6 +98,14 @@ export default function App() {
         id: "theme", label: `Switch to ${theme === "dark" ? "light" : "dark"} theme`, group: "Actions", keywords: ["dark", "light", "mode", "appearance"], run: toggleTheme,
       },
       {
+        id: "whoami", label: "whoami", group: "Terminal", keywords: ["shell", "who", "about"],
+        run: () => showToast("vipin: embedded C++ · Bluetooth · AOSP · KPIT Technologies"),
+      },
+      {
+        id: "adb-devices", label: "adb devices", group: "Terminal", keywords: ["shell", "android", "debug"],
+        run: () => showToast("List of devices attached: tcc805x-ivi  device"),
+      },
+      {
         id: "copy-email", label: "Copy email address", group: "Actions", keywords: ["clipboard"],
         run: () => {
           const done = () => showToast("Email address copied");

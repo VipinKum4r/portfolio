@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiRotateCcw } from "react-icons/fi";
-import { hfpTrace, stackLayers } from "../data/constants";
+import { hfpFaults, hfpTrace, stackLayers } from "../data/constants";
 import { prefersReducedMotion } from "../utils/helpers";
+import ParkingDemo from "./ParkingDemo";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 
@@ -11,24 +12,43 @@ export default function StackExplorer() {
   const [sel, setSel] = useState("profiles");
   const [shown, setShown] = useState(() => (prefersReducedMotion() ? hfpTrace.length : 0));
   const [playing, setPlaying] = useState(false);
+  const [faultId, setFaultId] = useState(null);
   const timer = useRef(0);
   const section = useRef(null);
   const tabs = useRef({});
 
-  const play = useCallback(() => {
+  // With a fault, the trace runs up to the failing step and stops there.
+  const fault = hfpFaults.find((f) => f.id === faultId) || null;
+  const rows = useMemo(
+    () => (fault ? [...hfpTrace.slice(0, fault.at), { ...hfpTrace[fault.at], ...fault.row, failed: true }] : hfpTrace),
+    [fault]
+  );
+
+  const play = useCallback((total = hfpTrace.length) => {
     window.clearInterval(timer.current);
+    if (prefersReducedMotion()) {
+      setShown(total);
+      setPlaying(false);
+      return;
+    }
     setShown(0);
     setPlaying(true);
     let n = 0;
     timer.current = window.setInterval(() => {
       n += 1;
       setShown(n);
-      if (n >= hfpTrace.length) {
+      if (n >= total) {
         window.clearInterval(timer.current);
         setPlaying(false);
       }
     }, 430);
   }, []);
+
+  const pickFault = (id) => {
+    setFaultId(id);
+    const f = hfpFaults.find((x) => x.id === id);
+    play(f ? f.at + 1 : hfpTrace.length);
+  };
 
   // Play the trace once, when the section first scrolls into view.
   useEffect(() => {
@@ -68,13 +88,14 @@ export default function StackExplorer() {
   };
 
   const layer = stackLayers.find((l) => l.id === sel);
-  const current = playing && shown > 0 ? hfpTrace[shown - 1].layer : null;
+  const current = playing && shown > 0 && rows[shown - 1] ? rows[shown - 1].layer : null;
+  const showDiag = fault && shown >= rows.length;
 
   return (
     <section id="stack" className="section" aria-labelledby="stack-h" ref={section}>
       <div className="wrap">
         <SectionHead id="stack-h" index="02" label="Stack" title="Inside the stack">
-          A Bluetooth-enabled infotainment head unit, layer by layer. Pick a layer to see what I've worked on there, and watch a simplified HFP connection travel through it.
+          A Bluetooth-enabled infotainment head unit, layer by layer. Pick a layer to see what I've worked on there, watch a simplified HFP connection travel through it, then break it on purpose and steer a reverse-camera overlay.
         </SectionHead>
 
         <div className="stackx">
@@ -130,13 +151,24 @@ export default function StackExplorer() {
             <Reveal className="sx-trace" delay={100}>
               <div className="sx-trace-head">
                 <p className="mono">Simplified HFP connection · illustrative</p>
-                <button type="button" className="textlink mono" onClick={play}>
+                <button type="button" className="textlink mono" onClick={() => play(rows.length)}>
                   <FiRotateCcw aria-hidden="true" /> Replay
                 </button>
               </div>
+              <div className="sx-faults" role="group" aria-label="Inject a fault into the trace">
+                <span className="sx-faults-label mono" aria-hidden="true">Break it:</span>
+                <button type="button" className="pill mono" aria-pressed={!fault} onClick={() => pickFault(null)}>
+                  Healthy
+                </button>
+                {hfpFaults.map((f) => (
+                  <button type="button" key={f.id} className="pill mono" aria-pressed={faultId === f.id} onClick={() => pickFault(f.id)}>
+                    {f.label}
+                  </button>
+                ))}
+              </div>
               <ol className="sx-log" aria-label="Simplified HFP connection trace, illustrative">
-                {hfpTrace.map((r, i) => (
-                  <li key={r.t} className={`${i < shown ? "on" : ""}${r.layer === sel ? " hl" : ""}`}>
+                {rows.map((r, i) => (
+                  <li key={r.t} className={`${i < shown ? "on" : ""}${r.layer === sel ? " hl" : ""}${r.failed ? " fail" : ""}`}>
                     <span className="t">{r.t}</span>
                     <span className={`proto p-${r.layer}`}>{r.proto}</span>
                     <span className="msg">{r.msg}</span>
@@ -144,9 +176,21 @@ export default function StackExplorer() {
                   </li>
                 ))}
               </ol>
+              <div className="sx-diag" role="status" aria-live="polite">
+                {showDiag && (
+                  <dl>
+                    <div><dt className="mono">What the driver sees</dt><dd>{fault.symptom}</dd></div>
+                    <div><dt className="mono">Where I'd look</dt><dd>{fault.look}</dd></div>
+                    <div><dt className="mono">Likely cause</dt><dd>{fault.cause}</dd></div>
+                    <div><dt className="mono">Fix</dt><dd>{fault.fix}</dd></div>
+                  </dl>
+                )}
+              </div>
             </Reveal>
           </div>
         </div>
+
+        <ParkingDemo />
       </div>
     </section>
   );

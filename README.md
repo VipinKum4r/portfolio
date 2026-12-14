@@ -1,49 +1,43 @@
 # Vipin Kumar — Portfolio
 
-Personal portfolio for a C++ & Embedded Systems Engineer (automotive infotainment, Bluetooth stacks, AOSP).
+Personal portfolio of a C++ & Embedded Systems engineer (automotive infotainment, Bluetooth, AOSP).
 
 **Live:** https://vipinkum4r.github.io/portfolio/
 
 ## Highlights
-- **Design:** "instrument cluster meets engineering datasheet": carbon-black + amber (dark) / warm paper + ink (light),
-  Barlow Condensed headlines, IBM Plex body and mono labels (all self-hosted via `@fontsource`).
-- **Dark / light theme:** follows the system by default, remembered after the first manual toggle, no flash on load.
-- **Command palette:** `Ctrl+K` / `⌘K` jumps to any section or project, opens links, toggles the theme, copies the email.
-- **Inside the stack:** an interactive Bluetooth/infotainment stack explorer. Pick a layer to see the work done there, and watch a simplified (illustrative) HFP connection trace play through it.
-- **Project case studies:** every card opens a case-study dialog (native `<dialog>`: focus-trapped, Esc to close) with prev/next.
-- **Motion:** scroll-reveal, count-up stats, hero gauge. Everything respects `prefers-reduced-motion`.
-- **Quality:** Lighthouse (simulated mobile) 92 / 100 / 100 / 100 (Performance / Accessibility / Best Practices / SEO),
-  axe-core reports 0 violations in both themes at desktop and mobile sizes. JS bundle ≈ 61 KB gzipped.
 
-## Stack
-React 18 · plain CSS with design tokens · `react-icons` · Create React App · GitHub Pages
+- **Inside the stack** — an interactive layer-by-layer model of a Bluetooth-enabled head unit, with an animated (illustrative) HFP connection trace.
+- **Break the trace** — inject a fault (empty SDP record, RFCOMM refused, no +BRSF reply, eSCO failure) and the trace stops at the failing step with what the driver sees, where to look, the likely cause and the fix. Scenarios live in `hfpFaults` in `src/data/constants.js`.
+- **Reverse-camera guidelines** — a live, steering-driven recreation of the parking overlay (`ParkingDemo.jsx`; the geometry is pure functions in `src/utils/helpers.js`).
+- **Command palette** — `Ctrl/⌘ + K` to jump to any section, open a case study, switch theme or copy the email address (try `whoami` or `adb devices`).
+- **Case studies** for each project, built on the native `<dialog>` element.
+- Dark / light themes with no flash on load, `prefers-reduced-motion` support, keyboard-first navigation.
+- Tenure ("3+ years") is derived from the career start date, so it never goes stale.
+- Content lives in a single data file: [`src/data/constants.js`](src/data/constants.js).
 
-## Run locally
+## Tech
+
+React 18 (Create React App) · plain CSS with design tokens · `react-icons` · EmailJS (contact form) · self-hosted fonts via Fontsource · Jest + Testing Library.
+
+## Develop
+
 ```bash
-npm install
-npm start        # http://localhost:3000/portfolio
+npm ci
+npm start          # http://localhost:3000/portfolio
 npm test
 npm run build
 ```
 
-## Updating content
-All text content lives in [`src/data/constants.js`](src/data/constants.js): bio, skills, experience, education,
-projects, the hero `stats`, the career ladder, and the stack explorer layers and trace. Each project has a `caseStudy` (`summary`, `highlights`, and an optional
-`outcome` line, which you can uncomment to show a measurable result).
+### Contact form (optional)
 
-Design tokens (colors, fonts, spacing) are CSS variables at the top of [`src/index.css`](src/index.css).
+Without configuration the form falls back to opening the visitor's email client. To send through EmailJS, set these as repository **variables** (Settings → Secrets and variables → Actions → Variables) or in a local `.env.local`:
 
-## Deployment
-Every push to `main` runs `.github/workflows/deploy.yml` (tests → build → deploy to GitHub Pages).
-In the repo go to **Settings → Pages → Source: GitHub Actions** once to enable it.
+```
+REACT_APP_EMAILJS_SERVICE_ID=
+REACT_APP_EMAILJS_TEMPLATE_ID=
+REACT_APP_EMAILJS_PUBLIC_KEY=
+```
 
-## Contact form (so messages land in your inbox)
-Without setup, "Send" opens the visitor's email app with the message prefilled (they must press send there).
-For direct delivery to your inbox, use [EmailJS](https://www.emailjs.com/) (free tier):
-1. Create an Email Service (Gmail) and an Email Template that uses the variables
-   `{{from_name}}`, `{{from_email}}`, `{{subject}}`, `{{message}}`; set "Reply To" to `{{from_email}}`.
-2. In this repo go to **Settings → Secrets and variables → Actions → Variables** and add:
-   `REACT_APP_EMAILJS_SERVICE_ID`, `REACT_APP_EMAILJS_TEMPLATE_ID`, `REACT_APP_EMAILJS_PUBLIC_KEY`.
-3. Push to `main`. For local dev, put the same three values in a `.env.local` file (git-ignored).
+## Deploy
 
-The EmailJS public key is designed to be exposed in the browser; restrict it to your domain in the EmailJS dashboard.
+Pushing to `main` runs `.github/workflows/deploy.yml`: install → test → build → publish to GitHub Pages.
